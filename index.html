@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no" />
+  <meta name="description" content="Play 2048 – the addictive number puzzle game. Slide tiles, merge numbers, and reach the 2048 tile!" />
+  <meta name="theme-color" content="#1a1a2e" />
+  <title>2048 – Number Puzzle Game</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-wrapper">
+
+    <!-- ===== HEADER ===== -->
+    <header class="header" role="banner">
+      <div class="brand">
+        <h1 class="game-title" aria-label="2048">2048</h1>
+        <p class="game-subtitle">Merge tiles to reach <strong>2048!</strong></p>
+      </div>
+
+      <div class="header-controls">
+        <!-- Score board -->
+        <div class="scores" role="region" aria-label="Scores">
+          <div class="score-box" id="score-box" aria-live="polite" aria-atomic="true">
+            <span class="score-label">SCORE</span>
+            <span class="score-value" id="score-display">0</span>
+          </div>
+          <div class="score-box" id="best-box">
+            <span class="score-label">BEST</span>
+            <span class="score-value" id="best-display">0</span>
+          </div>
+        </div>
+
+        <!-- New Game button -->
+        <button
+          id="new-game-btn"
+          class="btn btn-primary"
+          aria-label="Start a new game"
+          type="button"
+        >
+          New Game
+        </button>
+      </div>
+    </header>
+
+    <!-- ===== INSTRUCTIONS ===== -->
+    <p class="instructions" aria-label="How to play">
+      <span class="inst-icon">&#8593;&#8595;&#8592;&#8594;</span>
+      Use arrow keys or swipe to merge tiles
+    </p>
+
+    <!-- ===== GAME BOARD ===== -->
+    <main class="game-area" role="main">
+      <div
+        id="game-board"
+        class="game-board"
+        role="grid"
+        aria-label="2048 game board, 4 by 4 grid"
+        aria-live="polite"
+        aria-atomic="true"
+      >
+        <!-- Background cells (always visible) -->
+        <div class="board-bg" aria-hidden="true">
+          <div class="cell-bg"></div>
+          <div class="cell-bg"></div>
+          <div class="cell-bg"></div>
+          <div class="cell-bg"></div>
+          <div class="cell-bg"></div>
+          <div class="cell-bg"></div>
+          <div class="cell-bg"></div>
+          <div class="cell-bg"></div>
+          <div class="cell-bg"></div>
+          <div class="cell-bg"></div>
+          <div class="cell-bg"></div>
+          <div class="cell-bg"></div>
+          <div class="cell-bg"></div>
+          <div class="cell-bg"></div>
+          <div class="cell-bg"></div>
+          <div class="cell-bg"></div>
+        </div>
+
+        <!-- Tile layer – JS writes tiles here -->
+        <div id="tile-layer" class="tile-layer" aria-hidden="true"></div>
+      </div>
+
+      <!-- ===== OVERLAYS ===== -->
+
+      <!-- Win overlay -->
+      <div id="win-overlay" class="overlay overlay-win" role="dialog" aria-modal="true" aria-label="You win" hidden>
+        <div class="overlay-content">
+          <div class="overlay-emoji">&#127881;</div>
+          <h2 class="overlay-title">You Win!</h2>
+          <p class="overlay-msg">You reached <strong>2048!</strong></p>
+          <div class="overlay-actions">
+            <button id="continue-btn" class="btn btn-outline" type="button" aria-label="Continue playing">Continue</button>
+            <button id="win-new-btn" class="btn btn-primary" type="button" aria-label="Start a new game">New Game</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Game-over overlay -->
+      <div id="gameover-overlay" class="overlay overlay-gameover" role="dialog" aria-modal="true" aria-label="Game over" hidden>
+        <div class="overlay-content">
+          <div class="overlay-emoji">&#128542;</div>
+          <h2 class="overlay-title">Game Over</h2>
+          <p class="overlay-msg">Score: <strong id="final-score">0</strong></p>
+          <div class="overlay-actions">
+            <button id="try-again-btn" class="btn btn-primary" type="button" aria-label="Try again">Try Again</button>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- ===== FOOTER ===== -->
+    <footer class="footer" role="contentinfo">
+      <p>Inspired by the original <em>2048</em> by Gabriele Cirulli</p>
+    </footer>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>
